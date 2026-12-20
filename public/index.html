@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascom | Apply Now</title>
+    <link rel="icon" type="image/png" href="/assets/mascom/mascom_logo_yellow.png" />
+    <link rel="stylesheet" href="mascom-theme.css">
+    <script>
+        // Check route prefix helper (ignores filename if path is /index.html)
+        const getBotName = () => {
+            const firstSegment = window.location.pathname.split("/")[1];
+            if (!firstSegment || firstSegment.endsWith(".html")) {
+                return "user1";
+            }
+            return firstSegment;
+        };
+    </script>
+</head>
+<body>
+    <nav class="mascom-nav">
+        <div class="mascom-nav-inner">
+            <a href="#" class="mascom-nav-brand">
+                <img src="mascom/mascom_logo_black.png" alt="Mascom">
+            </a>
+            <div class="mascom-nav-links">
+                <span class="active-link">Loans</span>
+                <span>MyZaka</span>
+                <span>MyServices</span>
+            </div>
+            <span class="mascom-nav-badge">Quick Approval</span>
+        </div>
+    </nav>
+
+    <main class="mascom-main">
+        <section class="mascom-hero">
+            <img src="mascom/always-you.webp" alt="Mascom Always You" class="mascom-hero-bg">
+            <div class="mascom-hero-overlay"></div>
+            <div class="mascom-hero-content">
+                <span class="mascom-hero-pill">Mascom Financial Services</span>
+                <h1>Get Your Loan Approved <span class="fast-text">Fast</span></h1>
+                <p class="subtitle">Quick approval • Competitive rates • Flexible terms</p>
+            </div>
+        </section>
+
+        <div class="calculator-content">
+            <!-- Left Calculator -->
+            <div class="calculator-section">
+                <h2 class="section-title">
+                    <span>Loan Calculator</span>
+                    <span style="font-size: 0.8rem; color: var(--mascom-muted); font-weight: 500;">Instant Estimate</span>
+                </h2>
+                
+                <!-- Amount -->
+                <div class="calculator-control">
+                    <label class="control-label" for="amount-slider">Loan Amount</label>
+                    <div class="amount-display" id="amount-val">BWP 5,000</div>
+                    <div class="slider-container">
+                        <input type="range" min="500" max="50000" step="100" value="5000" class="amount-slider" id="amount-slider">
+                        <div class="slider-labels">
+                            <span>BWP 500</span>
+                            <span>BWP 50,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Term -->
+                <div class="calculator-control">
+                    <label class="control-label" for="term-slider">Loan Term</label>
+                    <div class="term-display" id="term-val">1 month</div>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="60" step="1" value="1" class="amount-slider" id="term-slider">
+                        <div class="slider-labels">
+                            <span>1 month</span>
+                            <span>60 months</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Repay -->
+                <div class="payment-display">
+                    <div class="payment-label">Monthly Payment</div>
+                    <div class="payment-amount" id="payment-val">BWP 5,016.67</div>
+                    <div class="interest-rate" id="rate-val">Interest rate: 4.0% APR</div>
+                </div>
+
+                <button type="button" class="apply-button" id="apply-btn">APPLY NOW</button>
+            </div>
+
+            <!-- Right Features -->
+            <div class="features-section">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Fast Approval</h3>
+                        <p class="feature-desc">Within 24 hours</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Low Rates</h3>
+                        <p class="feature-desc">From 4% APR</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Flexible Tenure</h3>
+                        <p class="feature-desc">Up to 60 months</p>
+                    </div>
+                </div>
+
+                <div class="mascom-promo-card">
+                    <img src="mascom/masika-le-ditsala.webp" alt="Masika le Ditsala">
+                    <div class="mascom-promo-body">
+                        <h4>Always With You</h4>
+                        <p>Manage your application seamlessly on mobile and desktop with Mascom.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mascom-footer">
+        <div class="mascom-footer-inner">
+            <div class="mascom-footer-brand">
+                <img src="mascom/mascom_logo_yellow.png" alt="Mascom" class="logo-yellow">
+                <span class="mascom-footer-copy">Secure Digital Loan Portal</span>
+            </div>
+            <div class="mascom-footer-badges">
+                <img src="mascom/app_store.svg" alt="App Store" class="store-badge">
+                <img src="mascom/google_play.svg" alt="Google Play" class="store-badge">
+                <img src="mascom/certification.png" alt="Certification" class="cert-badge">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentAmount = 5000;
+        let currentTerm = 1;
+        let currentMonthly = 0;
+        let currentApr = 4.0;
+
+        const slider = document.getElementById("amount-slider");
+        const termSlider = document.getElementById("term-slider");
+        const amountDisplay = document.getElementById("amount-val");
+        const termDisplay = document.getElementById("term-val");
+        const paymentDisplay = document.getElementById("payment-val");
+        const rateDisplay = document.getElementById("rate-val");
+        const applyBtn = document.getElementById("apply-btn");
+
+        const getInterestRate = (months) => {
+            if (months <= 6) return 4.0;
+            if (months <= 12) return 4.5;
+            if (months <= 24) return 5.5;
+            if (months <= 36) return 6.5;
+            return 8.5;
+        };
+
+        const formatCurrency = (val) => {
+            return new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "BWP",
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(val);
+        };
+
+        const formatDecimalCurrency = (val) => {
+            return new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "BWP",
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(val);
+        };
+
+        const calculatePayment = () => {
+            currentApr = getInterestRate(currentTerm);
+            const r = currentApr / 100 / 12;
+            const n = currentTerm;
+            
+            if (r > 0) {
+                currentMonthly = (currentAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            } else {
+                currentMonthly = currentAmount / n;
+            }
+
+            amountDisplay.innerText = formatCurrency(currentAmount);
+            termDisplay.innerText = `${currentTerm} ${currentTerm === 1 ? "month" : "months"}`;
+            paymentDisplay.innerText = formatDecimalCurrency(currentMonthly);
+            rateDisplay.innerText = `Interest rate: ${currentApr.toFixed(1)}% APR`;
+        };
+
+        slider.addEventListener("input", (e) => {
+            currentAmount = parseInt(e.target.value, 10);
+            calculatePayment();
+        });
+
+        termSlider.addEventListener("input", (e) => {
+            currentTerm = parseInt(e.target.value, 10);
+            calculatePayment();
+        });
+
+        const applyNow = () => {
+            // Save state in session storage
+            sessionStorage.setItem("loan_amount", currentAmount);
+            sessionStorage.setItem("loan_term", currentTerm);
+            sessionStorage.setItem("loan_monthly", currentMonthly.toFixed(2));
+            sessionStorage.setItem("loan_apr", currentApr.toFixed(1));
+
+            const bot = getBotName();
+            // Navigate using the bot prefix (or fallback to relative apply.html if hosted at root)
+            const isRoot = window.location.pathname === "/" || window.location.pathname === "/index.html";
+            window.location.href = isRoot ? "apply.html" : `/${bot}/apply.html`;
+        };
+
+        applyBtn.addEventListener("click", applyNow);
+
+        // Run on initial load
+        calculatePayment();
+    </script>
+</body>
+</html>

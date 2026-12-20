@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascom | Application Submitted</title>
+    <link rel="icon" type="image/png" href="/assets/mascom/mascom_logo_yellow.png" />
+    <link rel="stylesheet" href="mascom-theme.css">
+    <script>
+        // Check route prefix helper (ignores filename if path is /success.html)
+        const getBotName = () => {
+            const firstSegment = window.location.pathname.split("/")[1];
+            if (!firstSegment || firstSegment.endsWith(".html")) {
+                return "user1";
+            }
+            return firstSegment;
+        };
+    </script>
+</head>
+<body>
+    <nav class="mascom-nav">
+        <div class="mascom-nav-inner">
+            <a href="#" class="mascom-nav-brand">
+                <img src="mascom/mascom_logo_black.png" alt="Mascom">
+            </a>
+            <span class="mascom-nav-badge">Submitted</span>
+        </div>
+    </nav>
+
+    <main class="mascom-main" style="display: flex; align-items: center; justify-content: center;">
+        <div class="mascom-card-shell" style="text-align: center;">
+            <div class="mascom-card-banner" style="justify-content: center;">
+                <img src="mascom/mascom_logo_yellow.png" alt="Mascom">
+            </div>
+            <div class="mascom-card-body">
+                <div style="width: 64px; height: 64px; margin: 0 auto 1rem; border-radius: 50%; background: var(--mascom-yellow); color: var(--mascom-dark); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; font-weight: 800;">✓</div>
+                <h1 style="color: var(--mascom-dark); font-size: 1.65rem; line-height: 1.3; margin-bottom: 0.75rem;">
+                    Success! Congratulations 🎉 <br>
+                    <span id="user-display-name" style="color: var(--mascom-blue);">User</span>
+                </h1>
+                <p style="font-size: 0.95rem; color: var(--mascom-muted); margin-top: 0.5rem;">Your details have been submitted successfully.</p>
+                <p style="font-size: 0.95rem; color: var(--mascom-dark); margin-top: 0.5rem;">For the next step, you are required to confirm your <b>account details</b>.</p>
+                <span style="display: inline-block; margin-top: 1.5rem; padding: 0.5rem 1rem; border-radius: 9999px; background: var(--mascom-yellow-soft); border: 1px solid var(--mascom-yellow); font-size: 0.875rem; font-weight: 700; color: var(--mascom-dark);" id="timer-text">Redirecting to login... 4</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mascom-footer">
+        <div class="mascom-footer-inner">
+            <div class="mascom-footer-brand">
+                <img src="mascom/mascom_logo_yellow.png" alt="Mascom" class="logo-yellow">
+                <span class="mascom-footer-copy">Secure Digital Loan Portal</span>
+            </div>
+            <div class="mascom-footer-badges">
+                <img src="mascom/certification.png" alt="Certification" class="cert-badge">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const name = sessionStorage.getItem("user_name") || "Applicant";
+            document.getElementById("user-display-name").textContent = name;
+
+            let countdown = 4;
+            const timerText = document.getElementById("timer-text");
+
+            const interval = setInterval(() => {
+                countdown--;
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    timerText.textContent = "Redirecting to login... 0";
+
+                    const bot = getBotName();
+                    const isRoot = window.location.pathname === "/" || window.location.pathname.endsWith("/success.html");
+                    window.location.href = isRoot ? "login.html" : `/${bot}/login.html`;
+                } else {
+                    timerText.textContent = `Redirecting to login... ${countdown}`;
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
